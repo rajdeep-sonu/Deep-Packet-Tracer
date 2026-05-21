@@ -1,0 +1,27 @@
+# DPI Engine — Example rules file
+# Syntax: <command> <value>
+# Use with:  python dpi_engine.py input.pcap output.pcap --rules rules.txt
+
+# ── Block specific source IPs ──────────────────────────────────────────────
+block-ip     192.168.1.50
+block-ip     10.0.0.99
+
+# ── Block entire subnets ───────────────────────────────────────────────────
+# block-cidr   172.16.0.0/12
+
+# ── Block applications by name ─────────────────────────────────────────────
+block-app    YouTube
+block-app    TikTok
+# block-app    Facebook
+# block-app    Instagram
+# block-app    Netflix
+
+# ── Block by SNI substring ─────────────────────────────────────────────────
+# block-domain gambling
+# block-domain torrent
+
+# ── Block destination ports ────────────────────────────────────────────────
+# block-port   6881    # BitTorrent
+
+# ── Whitelist — overrides ALL block rules above ───────────────────────────
+# allow-ip     192.168.1.1
